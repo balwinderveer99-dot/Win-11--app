@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110d"><meta name="description" content="WIN 11 Fantasy Sports Demo">
+<link rel="manifest" href="manifest.webmanifest">
+<title>WIN 11 — Fantasy Sports</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">W<span>11</span></div><div><b>WIN 11</b><small>PLAY • PREDICT • LEARN</small></div></div>
+    <button class="lang" id="langBtn">हिंदी</button>
+  </header>
+  <main>
+    <section class="welcome">
+      <div><p class="eyebrow" data-en="FANTASY SPORTS ARENA" data-hi="फैंटेसी स्पोर्ट्स एरीना">FANTASY SPORTS ARENA</p>
+      <h1><span data-en="Your game." data-hi="आपका खेल।">Your game.</span><br><em data-en="Your strategy." data-hi="आपकी रणनीति।">Your strategy.</em></h1>
+      <p class="muted" data-en="Build a team, follow matches and climb the leaderboard." data-hi="टीम बनाएं, मैच देखें और लीडरबोर्ड में आगे बढ़ें।">Build a team, follow matches and climb the leaderboard.</p></div>
+      <div class="ball">🏏</div>
+    </section>
+    <section class="stats">
+      <article><span data-en="Virtual coins" data-hi="वर्चुअल कॉइन">Virtual coins</span><strong id="coinBalance">5,000</strong><small data-en="Demo balance" data-hi="डेमो बैलेंस">Demo balance</small></article>
+      <article><span data-en="My points" data-hi="मेरे पॉइंट">My points</span><strong>1,250</strong><small data-en="Season total" data-hi="सीज़न कुल">Season total</small></article>
+    </section>
+    <section class="section-head"><div><p class="eyebrow" data-en="CHOOSE YOUR SPORT" data-hi="अपना खेल चुनें">CHOOSE YOUR SPORT</p><h2 data-en="Explore games" data-hi="गेम देखें">Explore games</h2></div></section>
+    <div class="sport-grid">
+      <button class="sport-card selected" data-sport="cricket"><span class="sport-icon">🏏</span><b data-en="Cricket" data-hi="क्रिकेट">Cricket</b><small data-en="Fantasy teams" data-hi="फैंटेसी टीम">Fantasy teams</small></button>
+      <button class="sport-card" data-sport="football"><span class="sport-icon">⚽</span><b data-en="Football" data-hi="फुटबॉल">Football</b><small data-en="Match predictions" data-hi="मैच अनुमान">Match predictions</small></button>
+    </div>
+    <section class="section-head"><div><p class="eyebrow" data-en="UPCOMING" data-hi="आने वाले मैच">UPCOMING</p><h2 data-en="Featured matches" data-hi="खास मैच">Featured matches</h2></div><span class="live-dot" data-en="DEMO DATA" data-hi="डेमो डेटा">DEMO DATA</span></section>
+    <div id="matchList" class="match-list">
+      <article class="match-card"><div class="match-meta"><span>INTERNATIONAL • T20</span><span>DEMO</span></div><div class="teams"><div><b>🇮🇳 IND</b><small>India</small></div><div class="vs">VS</div><div><b>AUS 🇦🇺</b><small>Australia</small></div></div><div class="match-foot"><span data-en="Starts in 2h 30m" data-hi="2 घंटे 30 मिनट में शुरू">Starts in 2h 30m</span><button class="primary join-btn" data-en="Create team" data-hi="टीम बनाएं">Create team</button></div></article>
+      <article class="match-card"><div class="match-meta"><span>LEAGUE • T20</span><span>DEMO</span></div><div class="teams"><div><b>🏴 ENG</b><small>England</small></div><div class="vs">VS</div><div><b>🇿🇦 SA</b><small>South Africa</small></div></div><div class="match-foot"><span data-en="Tomorrow • 7:30 PM" data-hi="कल • शाम 7:30">Tomorrow • 7:30 PM</span><button class="outline join-btn" data-en="View match" data-hi="मैच देखें">View match</button></div></article>
+    </div>
+    <section class="section-head"><div><p class="eyebrow" data-en="YOUR ACCOUNT" data-hi="आपका अकाउंट">YOUR ACCOUNT</p><h2 data-en="Wallet overview" data-hi="वॉलेट जानकारी">Wallet overview</h2></div></section>
+    <div class="wallet-grid">
+      <article class="wallet-card"><span>🪙</span><small data-en="User wallet" data-hi="यूज़र वॉलेट">User wallet</small><b>5,000 <i>VC</i></b><p data-en="Virtual coins only" data-hi="केवल वर्चुअल कॉइन">Virtual coins only</p></article>
+      <article class="wallet-card"><span>🤝</span><small data-en="My commission" data-hi="मेरा कमीशन">My commission</small><b>0.00</b><p data-en="Demo tracking" data-hi="डेमो रिकॉर्ड">Demo tracking</p></article>
+      <article class="wallet-card"><span>📈</span><small data-en="My profit" data-hi="मेरा प्रॉफिट">My profit</small><b>0.00</b><p data-en="Demo tracking" data-hi="डेमो रिकॉर्ड">Demo tracking</p></article>
+      <article class="wallet-card admin"><span>🛡️</span><small data-en="Admin net profit" data-hi="एडमिन नेट प्रॉफिट">Admin net profit</small><b>0.00</b><p data-en="Admin-only demo view" data-hi="केवल एडमिन डेमो व्यू">Admin-only demo view</p></article>
+    </div>
+    <section class="leaderboard">
+      <div class="section-head"><div><p class="eyebrow" data-en="TOP PLAYERS" data-hi="शीर्ष खिलाड़ी">TOP PLAYERS</p><h2 data-en="Leaderboard" data-hi="लीडरबोर्ड">Leaderboard</h2></div><span class="live-dot">● DEMO</span></div>
+      <div class="leader"><span>1</span><b>CricketKing</b><strong>2,450 pts</strong></div><div class="leader"><span>2</span><b>GoalMaster</b><strong>2,120 pts</strong></div><div class="leader"><span>3</span><b>You</b><strong>1,250 pts</strong></div>
+    </section>
+    <section class="notice"><b data-en="Demo mode" data-hi="डेमो मोड">Demo mode</b><p data-en="This prototype uses sample match data and virtual coins only. No deposits, cash prizes, withdrawals or real-money contests are enabled." data-hi="इस प्रोटोटाइप में केवल नमूना मैच डेटा और वर्चुअल कॉइन हैं। जमा, नकद पुरस्कार, निकासी या असली पैसे वाले कॉन्टेस्ट उपलब्ध नहीं हैं।">This prototype uses sample match data and virtual coins only. No deposits, cash prizes, withdrawals or real-money contests are enabled.</p></section>
+  </main>
+  <nav class="bottom-nav"><button class="active"><span>⌂</span><small data-en="Home" data-hi="होम">Home</small></button><button id="sportsNav"><span>⚽</span><small data-en="Sports" data-hi="स्पोर्ट्स">Sports</small></button><button id="walletNav"><span>▣</span><small data-en="Wallet" data-hi="वॉलेट">Wallet</small></button><button id="profileNav"><span>☺</span><small data-en="Profile" data-hi="प्रोफाइल">Profile</small></button></nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
