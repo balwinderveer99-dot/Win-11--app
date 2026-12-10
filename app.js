@@ -1,4 +1,22 @@
 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+// अपने Notes से Firebase Config की वैल्यू यहाँ भरें
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY_HERE",
+  authDomain: "PASTE_AUTH_DOMAIN_HERE",
+  projectId: "PASTE_PROJECT_ID_HERE",
+  appId: "PASTE_APP_ID_HERE"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+
 const installBtn = document.getElementById("installBtn");
 const userLoginBtn = document.getElementById("userLoginBtn");
 const adminLoginBtn = document.getElementById("adminLoginBtn");
@@ -26,35 +44,36 @@ installBtn.addEventListener("click", async () => {
 userLoginBtn.addEventListener("click", () => {
   loginArea.innerHTML = `
     <h2>User Login</h2>
-    <input type="tel" placeholder="Enter mobile number" id="mobile">
-    <button id="sendOtp">Send OTP</button>
-    <input type="text" placeholder="Enter OTP" id="otp">
-    <button id="verifyOtp">Verify OTP</button>
-    <p id="userMessage"></p>
+    <p>Mobile OTP login अभी सेटअप नहीं हुआ है।</p>
   `;
-
-  document.getElementById("sendOtp").onclick = () => {
-    document.getElementById("userMessage").textContent =
-      "OTP service needs secure server setup.";
-  };
-
-  document.getElementById("verifyOtp").onclick = () => {
-    document.getElementById("userMessage").textContent =
-      "OTP verification is not connected yet.";
-  };
 });
 
 adminLoginBtn.addEventListener("click", () => {
   loginArea.innerHTML = `
     <h2>Admin Login</h2>
-    <input type="text" placeholder="Admin ID" id="adminId">
-    <input type="password" placeholder="Password" id="adminPassword">
+    <input type="email" id="adminEmail" placeholder="Admin Email">
+    <input type="password" id="adminPassword" placeholder="Password">
     <button id="adminSubmit">Login</button>
     <p id="adminMessage"></p>
   `;
 
-  document.getElementById("adminSubmit").onclick = () => {
-    document.getElementById("adminMessage").textContent =
-      "Secure admin authentication needs server setup.";
+  document.getElementById("adminSubmit").onclick = async () => {
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    const message = document.getElementById("adminMessage");
+
+    if (!email || !password) {
+      message.textContent = "Email और Password भरें।";
+      return;
+    }
+
+    message.textContent = "Login हो रहा है...";
+
+    try {
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      message.textContent = "Login सफल: " + result.user.email;
+    } catch (error) {
+      message.textContent = "Login असफल: " + error.message;
+    }
   };
 });
