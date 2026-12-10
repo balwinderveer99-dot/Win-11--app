@@ -65,7 +65,15 @@ adminLoginBtn.addEventListener("click", () => {
     if (!email || !password) {
       message.textContent = "Email और Password भरें।";
       return;
-    }
+    }const firebaseConfig = {
+apiKey: "AIzaSyB0UgDBS5vBjs7RHL-MMvThl3ha7RVeNhw",
+authDomain: "win-11-cdbfc.firebaseapp.com",
+projectId: "win-11-cdbfc",
+storageBucket: "win-11-cdbfc.firebasestorage.app",
+messagingSenderId: "183468976326",
+appId: "1:183468976326:web:9435bd382ea72d1bed8fc7"
+};
+
 
     message.textContent = "Login हो रहा है...";
 
