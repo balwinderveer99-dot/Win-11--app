@@ -1,1 +1,23 @@
-{"name":"WIN 11 Fantasy Sports","short_name":"WIN 11","start_url":"./index.html","display":"standalone","background_color":"#07110d","theme_color":"#07110d"}
+
+{
+  "name": "WIN 11",
+  "short_name": "WIN 11",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#001b0c",
+  "theme_color": "#00a83b",
+  "description": "WIN 11 App",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
