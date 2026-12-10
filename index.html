@@ -17,11 +17,10 @@
     <button id="installBtn" hidden>Install App</button>
     <button id="userLoginBtn">User Login</button>
     <button id="adminLoginBtn">Admin Login</button>
-
     <section id="loginArea"></section>
   </main>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
