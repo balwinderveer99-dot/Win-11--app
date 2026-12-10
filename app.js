@@ -1,1 +1,60 @@
-let lang="en";const toast=document.getElementById("toast");function say(msg){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="en"?"hi":"en";document.documentElement.lang=lang;document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);document.getElementById("langBtn").textContent=lang==="en"?"हिंदी":"English"});document.querySelectorAll(".join-btn").forEach(b=>b.addEventListener("click",()=>say(lang==="en"?"Team builder is a demo feature. Live team selection will be added next.":"टीम बिल्डर अभी डेमो फीचर है। लाइव टीम चयन अगले चरण में जोड़ा जाएगा।")));document.querySelectorAll(".sport-card").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".sport-card").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");say(lang==="en"?b.dataset.sport.toUpperCase()+" selected":"चुना गया: "+(b.dataset.sport==="cricket"?"क्रिकेट":"फुटबॉल"))}));document.querySelectorAll(".bottom-nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");let id=b.id;if(id==="walletNav")document.querySelector(".wallet-grid").scrollIntoView({behavior:"smooth"});else if(id==="sportsNav")document.querySelector(".sport-grid").scrollIntoView({behavior:"smooth"});else if(id==="profileNav")say(lang==="en"?"Profile and OTP login are planned for the next build.":"प्रोफाइल और OTP लॉगिन अगले बिल्ड में जोड़े जाएंगे।");else window.scrollTo({top:0,behavior:"smooth"})}));if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+const installBtn = document.getElementById("installBtn");
+const userLoginBtn = document.getElementById("userLoginBtn");
+const adminLoginBtn = document.getElementById("adminLoginBtn");
+const loginArea = document.getElementById("loginArea");
+
+let installPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installBtn.hidden = false;
+});
+
+installBtn.addEventListener("click", async () => {
+  if (!installPrompt) {
+    alert("Install option is not available yet. Try Chrome menu.");
+    return;
+  }
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+
+userLoginBtn.addEventListener("click", () => {
+  loginArea.innerHTML = `
+    <h2>User Login</h2>
+    <input type="tel" placeholder="Enter mobile number" id="mobile">
+    <button id="sendOtp">Send OTP</button>
+    <input type="text" placeholder="Enter OTP" id="otp">
+    <button id="verifyOtp">Verify OTP</button>
+    <p id="userMessage"></p>
+  `;
+
+  document.getElementById("sendOtp").onclick = () => {
+    document.getElementById("userMessage").textContent =
+      "OTP service needs secure server setup.";
+  };
+
+  document.getElementById("verifyOtp").onclick = () => {
+    document.getElementById("userMessage").textContent =
+      "OTP verification is not connected yet.";
+  };
+});
+
+adminLoginBtn.addEventListener("click", () => {
+  loginArea.innerHTML = `
+    <h2>Admin Login</h2>
+    <input type="text" placeholder="Admin ID" id="adminId">
+    <input type="password" placeholder="Password" id="adminPassword">
+    <button id="adminSubmit">Login</button>
+    <p id="adminMessage"></p>
+  `;
+
+  document.getElementById("adminSubmit").onclick = () => {
+    document.getElementById("adminMessage").textContent =
+      "Secure admin authentication needs server setup.";
+  };
+});
